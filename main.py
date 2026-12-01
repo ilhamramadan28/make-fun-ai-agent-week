@@ -5,6 +5,7 @@ LINE = "Monday I summarized the universe, Tuesday I apologized to a printer, Wed
 def main():
     text = LINE.strip()
     assert 1 <= len(text) <= 160, f"entry length {len(text)} outside 1-160 gate"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
